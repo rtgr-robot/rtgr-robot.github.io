@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://rtgr-robot.github.io/">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>RTGR: Request, Teach, Ground, and Reuse for Agentic Robot Skill Learning through Kinesthetic Teaching</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans%7CNoto+Sans%7CCastoro&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">RTGR: Request, Teach, Ground, and Reuse <span>for Agentic Robot Skill Learning</span> <span>through Kinesthetic Teaching</span></h1>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a target="_blank" rel="noopener noreferrer" href="https://jo1jun.github.io/">Wonjun Jo</a><sup>1,3</sup>,</span>
+          <span class="author-block"><a target="_blank" rel="noopener noreferrer" href="https://yohanpark.me/">Yohan Park</a><sup>2</sup>,</span>
+          <span class="author-block"><a target="_blank" rel="noopener noreferrer" href="https://sites.google.com/view/namhyeonwoo/home">Nam Hyeon-Woo</a><sup>4</sup>,</span>
+          <span class="author-block"><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=XA8EOlEAAAAJ&amp;hl=en">In So Kweon</a><sup>3</sup>,</span>
+          <span class="author-block"><a target="_blank" rel="noopener noreferrer" href="https://ami.kaist.ac.kr/members/tae-hyun-oh">Tae-Hyun Oh</a><sup>2</sup></span>
+        </div>
+        <div class="is-size-5 publication-authors affiliations">
+          <span><sup>1</sup>POSTECH</span><span><sup>2</sup>KAIST</span><span><sup>3</sup>KIST</span><span><sup>4</sup>Qualcomm</span>
+        </div>
+        <div class="publication-links" aria-label="Research resources">
+          <span class="button is-normal is-rounded is-dark" aria-disabled="true" title="Paper is not yet available">
+            <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><span>Paper</span><span class="is-sr-only"> (not yet available)</span></span>
+          <span id="arxiv-link" class="button is-normal is-rounded is-dark" aria-disabled="true" title="Awaiting arXiv ID">
+            <span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv</span><span class="is-sr-only"> (not yet available)</span></span>
+          <a class="button is-normal is-rounded is-dark" href="https://github.com/kaist-ami/RTGR" target="_blank" rel="noopener noreferrer" title="Source code coming soon">
+            <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a>
+          <a class="button is-normal is-rounded is-dark" href="#video"><span class="icon"><i class="fas fa-video" aria-hidden="true"></i></span><span>Video</span></a>
+          <a class="button is-normal is-rounded is-dark" href="#rollouts"><span class="icon"><i class="fas fa-robot" aria-hidden="true"></i></span><span>Rollouts</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <figure class="teaser">
+    <img src="media/teaser.png" alt="RTGR requests help with a failed action. A person guides the robot, which converts the motion into a reusable skill and tests it autonomously.">
+  </figure>
+  <section class="part abstract">
+    <h2 class="title is-3">Abstract</h2>
+    <p>LLM-based coding agents operate robots by automatically generating, executing, and reusing skill code. It discovers the useful motion skill through trial and error. However, there are challenges in real-world scenarios, where obstacles and the robot's own physical constraints require specific motions that agents struggle to discover. In this case, human's direct physical guides to the robot can be a direct supervision as Kinesthetic teaching, but demonstrating an entire task is labor-intensive and yields scene-specific trajectories, i.e., overfit. To effectively leverage Kinesthetic teaching, we present RTGR (Request, Teach, Ground, and Reuse), an agentic framework that requests teaching for failed task segments and converts measured robot motion into reusable skill code. Candidate motions undergo planning and collision checks before execution; repeated planning refusals trigger a demonstration request for the failed action. RTGR encodes demonstrated relative motion in callable skill functions, separating stored motion measurements from scene-dependent inputs. These functions generate motion targets from current observations while preserving the measured motion relations. The resulting skills are validated through autonomous execution and stored for reuse. In real-world experiments, RTGR substantially improves task success under physical constraints and enables the reuse of learned skills across novel placements and objects.</p>
+  </section>
+  <section class="part" id="video">
+    <h2 class="title is-3">Supplementary Video</h2>
+    <video class="feature" id="film" src="media/rtgr.mp4" preload="metadata" poster="media/rtgr.jpg" controls playsinline aria-label="RTGR supplementary video" aria-describedby="film-summary"></video>
+    <p class="is-sr-only" id="film-summary">A silent demonstration of the baseline, kinesthetic teaching and autonomous reuse of learned robot motions across three real-world tasks.</p>
+    <nav aria-label="Video chapters" class="chapters">
+      <button type="button" data-sec="0" aria-current="true"><time>0:00</time>Overview</button>
+      <button type="button" data-sec="28.067"><time>0:28</time>Baseline</button>
+      <button type="button" data-sec="60.2"><time>1:00</time>Skill acquisition</button>
+      <button type="button" data-sec="147.734"><time>2:28</time>Skill reuse</button>
+    </nav>
+    <p id="play-warning" role="status" hidden>Press play in the video to start this chapter.</p>
+  </section>
+  <section class="part" id="rollouts">
+    <h2 class="title is-3">Real-Robot Rollouts</h2>
+    <p class="intro">Selected trials with fixed and wrist cameras. Each row shows a skill after teaching, in a later trial, and on a different object.</p>
+    <div class="bar">
+      <button id="motion" type="button">Pause clips</button>
+      <label for="speed">Playback</label><select id="speed">
+        <option value="1">1×</option>
+        <option value="2" selected>2×</option><option value="4">4×</option>
+      </select>
+    </div>
+    <section class="task" aria-labelledby="t0">
+      <h3 id="t0">Opening the upper drawer</h3>
+      <div class="triptych">
+        <figure>
+          <video class="trial" src="media/upper-validation.mp4" poster="media/upper-validation.jpg" preload="none" controls playsinline muted loop aria-label="Upper drawer: Autonomous validation, After kinesthetic teaching"></video>
+          <figcaption><strong>Autonomous validation</strong><span>After kinesthetic teaching</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/upper-reuse.mp4" poster="media/upper-reuse.jpg" preload="none" controls playsinline muted loop aria-label="Upper drawer: Skill reuse, Pulling the upper drawer"></video>
+          <figcaption><strong>Skill reuse</strong><span>Pulling the upper drawer</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/upper-red-block.mp4" poster="media/upper-red-block.jpg" preload="none" controls playsinline muted loop aria-label="Upper drawer: New object, Red Jenga block · prompted reuse"></video>
+          <figcaption><strong>New object</strong><span>Red Jenga block · prompted reuse</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="task" aria-labelledby="t1">
+      <h3 id="t1">Opening the lower drawer</h3>
+      <div class="triptych">
+        <figure>
+          <video class="trial" src="media/lower-validation.mp4" poster="media/lower-validation.jpg" preload="none" controls playsinline muted loop aria-label="Lower drawer: Autonomous validation, After kinesthetic teaching"></video>
+          <figcaption><strong>Autonomous validation</strong><span>After kinesthetic teaching</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/lower-reuse.mp4" poster="media/lower-reuse.jpg" preload="none" controls playsinline muted loop aria-label="Lower drawer: Skill reuse, Correcting the pull after a regrasp"></video>
+          <figcaption><strong>Skill reuse</strong><span>Correcting the pull after a regrasp</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/lower-blue-block.mp4" poster="media/lower-blue-block.jpg" preload="none" controls playsinline muted loop aria-label="Lower drawer: New object, Blue Jenga block · prompted reuse"></video>
+          <figcaption><strong>New object</strong><span>Blue Jenga block · prompted reuse</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="task" aria-labelledby="t2">
+      <h3 id="t2">Flipping a LEGO block</h3>
+      <div class="triptych">
+        <figure>
+          <video class="trial" src="media/flip-validation.mp4" poster="media/flip-validation.jpg" preload="none" controls playsinline muted loop aria-label="LEGO block: Autonomous validation, After kinesthetic teaching"></video>
+          <figcaption><strong>Autonomous validation</strong><span>After kinesthetic teaching</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/flip-reuse.mp4" poster="media/flip-reuse.jpg" preload="none" controls playsinline muted loop aria-label="LEGO block: Skill reuse, Turning the block upright"></video>
+          <figcaption><strong>Skill reuse</strong><span>Turning the block upright</span></figcaption>
+        </figure>
+        <figure>
+          <video class="trial" src="media/flip-can.mp4" poster="media/flip-can.jpg" preload="none" controls playsinline muted loop aria-label="LEGO block: New object, Turning a tin can upright"></video>
+          <figcaption><strong>New object</strong><span>Turning a tin can upright</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="upcoming">More advanced manipulation demos coming soon.</p>
+  </section>
+</main>
+<script src="./player.js"></script>
+</body>
+</html>
