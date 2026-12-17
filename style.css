@@ -32,7 +32,10 @@ button:hover{filter:brightness(.94)}
 .trial{aspect-ratio:4/3}
 figcaption{margin-top:.65rem;text-align:center}
 figcaption span{display:block;font-size:.93rem;color:#51606a}
-.upcoming{margin:2rem auto 0;color:#475461;font-size:clamp(1.18rem,2.5vw,1.375rem);font-weight:500;font-style:italic;line-height:1.4;text-wrap:balance}
+/* Match the height of the 16:9 and 9:16 views without cropping. */
+.ramen-pair{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:1rem}
+.ramen-pair video{height:auto}
+.ramen-pair figcaption{text-wrap:balance}
 @media(max-width:790px){
  .hero-body{padding:2rem 1rem 1rem}
  .title.publication-title{font-size:clamp(1.75rem,5.6vw,2.7rem)}
@@ -49,6 +52,8 @@ figcaption span{display:block;font-size:.93rem;color:#51606a}
 }
 @media(max-width:665px){
  .triptych{grid-template-columns:1fr;gap:1.5rem}
+ .ramen-pair{grid-template-columns:1fr;gap:1.5rem}
+ .ramen-pair figure:last-child{width:min(68%,250px);justify-self:center}
  .task h3{text-align:center}
  .chapters button{padding:.55rem .22rem;font-size:.875rem}
  .bar{gap:.3rem}

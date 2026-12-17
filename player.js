@@ -1,6 +1,7 @@
 const film=document.querySelector('#film');
 const chapters=[...document.querySelectorAll('[data-sec]')];
-const clips=[...document.querySelectorAll('.trial')];
+const trials=[...document.querySelectorAll('.trial')];
+const clips=[...trials,...document.querySelectorAll('#ramen video')];
 const motion=document.getElementById('motion');
 const speed=document.getElementById('speed');
 const warning=document.getElementById('play-warning');
@@ -22,12 +23,13 @@ film.addEventListener('timeupdate',chapter);
 film.addEventListener('seeked',chapter);
 film.addEventListener('playing',()=>{warning.hidden=true;});
 function rate(){
-  for(const clip of clips)clip.defaultPlaybackRate=clip.playbackRate=Number(speed.value);
+  // The ramen footage already includes its intended playback speed.
+  for(const clip of trials)clip.defaultPlaybackRate=clip.playbackRate=Number(speed.value);
 }
 function play(clip){
   if(autoplay && onscreen.has(clip) && !document.hidden && film.paused){
     clip.muted=true;
-    clip.playbackRate=Number(speed.value);
+    clip.playbackRate=clip.defaultPlaybackRate;
     clip.play().catch(()=>{ /* native controls remain available */ });
   }else clip.pause();
 }
