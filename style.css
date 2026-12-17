@@ -17,15 +17,14 @@ body {font-family: 'Noto Sans', sans-serif}
 video{background:#191919;border-radius:10px;width:100%;display:block;object-fit:contain}
 .feature{aspect-ratio:16/9}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:.5rem 0}
-button,select{font:inherit;cursor:pointer;border:1px solid #ced6df;background:white;color:var(--navy);border-radius:5px;padding:.42rem .8rem}
+button{font:inherit;cursor:pointer;border:1px solid #ced6df;background:white;color:var(--navy);border-radius:5px;padding:.42rem .8rem}
 .chapters button{font-size:.95rem;font-weight:550;border:none;background:#f5f5f5}
 .chapters button[aria-current],#motion{background:var(--navy);color:#fff}
 .chapters time{font-weight:400;margin-right:.45em;font-variant-numeric:tabular-nums}
 button:hover{filter:brightness(.94)}
 :focus-visible{outline:3px solid #238bd3;outline-offset:3px}
 .intro{max-width:660px;margin:0 auto;color:#475461;line-height:1.55}
-.bar{margin:1.25rem 0;display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap}
-.bar label{margin-left:.35rem}
+#motion{margin-top:1.25rem}
 .task{text-align:left;margin-top:2rem}
 .task h3{font-size:1.28rem;letter-spacing:-.02em;color:#363636;font-weight:600;margin-bottom:.7rem}
 .triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -48,7 +47,7 @@ figcaption span{display:block;font-size:.93rem;color:#51606a}
  .publication-links .button{font-size:.91rem;padding-inline:1.05em}
  .chapters{grid-template-columns:1fr 1fr}
  .part{padding:1.85rem 1.2rem}
- .chapters button,.bar{font-size:.9rem}
+ .chapters button,#motion{font-size:.9rem}
 }
 @media(max-width:665px){
  .triptych{grid-template-columns:1fr;gap:1.5rem}
@@ -56,5 +55,4 @@ figcaption span{display:block;font-size:.93rem;color:#51606a}
  .ramen-pair figure:last-child{width:min(68%,250px);justify-self:center}
  .task h3{text-align:center}
  .chapters button{padding:.55rem .22rem;font-size:.875rem}
- .bar{gap:.3rem}
 }

@@ -3,7 +3,6 @@ const chapters=[...document.querySelectorAll('[data-sec]')];
 const trials=[...document.querySelectorAll('.trial')];
 const clips=[...trials,...document.querySelectorAll('#ramen video')];
 const motion=document.getElementById('motion');
-const speed=document.getElementById('speed');
 const warning=document.getElementById('play-warning');
 let autoplay=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const onscreen=new Set();
@@ -22,10 +21,8 @@ for(const button of chapters)button.addEventListener('click',()=>{
 film.addEventListener('timeupdate',chapter);
 film.addEventListener('seeked',chapter);
 film.addEventListener('playing',()=>{warning.hidden=true;});
-function rate(){
-  // The ramen footage already includes its intended playback speed.
-  for(const clip of trials)clip.defaultPlaybackRate=clip.playbackRate=Number(speed.value);
-}
+// Only the trial recordings need acceleration; the ramen demo is already edited.
+for(const trial of trials)trial.defaultPlaybackRate=trial.playbackRate=8;
 function play(clip){
   if(autoplay && onscreen.has(clip) && !document.hidden && film.paused){
     clip.muted=true;
@@ -42,7 +39,6 @@ motion.addEventListener('click',()=>{
   if(autoplay)film.pause();
   refresh();
 });
-speed.addEventListener('change',rate);
 film.addEventListener('play',refresh);
 film.addEventListener('pause',refresh);
 document.addEventListener('visibilitychange',refresh);
@@ -59,5 +55,4 @@ for(const clip of clips){
   clip.addEventListener('play',()=>{ if(!film.paused)film.pause(); });
   observer.observe(clip);
 }
-rate();
 refresh();
