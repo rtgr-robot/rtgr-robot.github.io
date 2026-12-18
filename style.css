@@ -45,14 +45,63 @@ figcaption span{display:block;font-size:.93rem;color:#51606a}
  .affiliations,.publication-authors.is-size-5{font-size:1rem!important}
  .publication-links{max-width:29rem;margin:0 auto}
  .publication-links .button{font-size:.91rem;padding-inline:1.05em}
- .chapters{grid-template-columns:1fr 1fr}
  .part{padding:1.85rem 1.2rem}
- .chapters button,#motion{font-size:.9rem}
 }
-@media(max-width:665px){
- .triptych{grid-template-columns:1fr;gap:1.5rem}
- .ramen-pair{grid-template-columns:1fr;gap:1.5rem}
- .ramen-pair figure:last-child{width:min(68%,250px);justify-self:center}
- .task h3{text-align:center}
- .chapters button{padding:.55rem .22rem;font-size:.875rem}
+.clip-dock,.clip-controls{display:none}
+@media(max-width:790px), (max-width:960px) and (max-height:540px){
+ #video,#rollouts,#ramen{padding:1.6rem 8px}
+ .intro{padding:0 6px;font-size:15px;text-wrap:pretty}
+ #video h2.title,#rollouts h2.title,#ramen h2.title{font-size:clamp(23px,6.5vw,28px);margin-bottom:16px}
+ .feature{margin-inline:auto;scroll-margin-top:6px}
+ .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .chapters button,#motion{min-height:44px;font-size:15px;font-weight:600;padding:5px 3px;line-height:1.3;border-radius:8px}
+ .chapters time{font-size:14px}
+ .triptych,.ramen-pair{grid-template-columns:minmax(0,1fr);gap:24px 12px}
+ .ramen-pair figure:last-child{width:min(76%,300px);justify-self:center}
+ .task h3{text-align:center;font-size:20px;scroll-margin-top:6px}
+ .task{margin-top:24px}
+ figcaption{margin-top:5px;text-wrap:balance}
+ .clip-dock{display:flex;justify-content:center;position:sticky;bottom:0;z-index:2;
+   background:white;border-top:1px solid #dee3e7;padding:6px 8px calc(6px + env(safe-area-inset-bottom));visibility:hidden}
+ .clip-dock.visible{visibility:visible}
+ #motion{width:min(100%,360px);margin:0}
+ .clip-controls{display:flex;align-items:center;gap:8px;background:#f3f5f7;container-type:inline-size;
+   margin-top:4px;border-radius:8px;color:#374250;font-size:13px;font-variant-numeric:tabular-nums}
+ .clip-controls button{display:grid;place-items:center;flex:none;width:44px;height:44px;
+   background:transparent;color:inherit;border:0;padding:0;border-radius:8px}
+ .clip-controls button:active{background:#dfe6eb}
+ .clip-controls [hidden],video[controls]+.clip-controls{display:none}
+ .clip-controls span{white-space:nowrap}
+ .clip-controls input{flex:1;min-width:0;height:44px;margin:0;accent-color:#315c7c;touch-action:pan-y}
+ .clip-controls svg{width:19px;height:19px;fill:currentColor}
+ .demos video{cursor:pointer}
+ .demos video:fullscreen{border-radius:0;width:100%;height:100%;max-width:none;max-height:none}
+ @container (max-width:245px){
+   .clip-controls span{display:none}
+ }
+}
+@media(max-width:389px), (min-width:666px) and (max-width:790px){
+ .chapters time{display:block;margin-right:0;font-size:13px}
+}
+@media(min-width:666px) and (max-width:790px), (min-width:791px) and (max-width:960px) and (max-height:540px){
+ .chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:790px), (min-width:540px) and (max-width:960px) and (max-height:540px) and (orientation:landscape){
+ .triptych,.ramen-pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .triptych figure:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+}
+@media(max-width:960px) and (max-height:540px) and (orientation:landscape){
+ /* Fit the task heading, video, its controls and the sticky dock together. */
+ .demos{--clip-height:calc(100svh - 164px - env(safe-area-inset-bottom))}
+ .feature{max-width:calc((100svh - 72px) * 16 / 9)}
+ .triptych{max-width:calc(var(--clip-height) * 8 / 3 + 12px);margin:auto}
+ #ramen{padding-top:6px}
+ #ramen h2.title{font-size:24px;margin-bottom:10px}
+ .ramen-pair figure:last-child{width:min(100%,266px)}
+ .ramen-pair video{margin:auto;max-width:calc(var(--clip-height) * 16 / 9)}
+ .ramen-pair figure:last-child video{max-width:calc(var(--clip-height) * 9 / 16)}
+}
+@media(max-width:539px) and (max-height:540px) and (orientation:landscape){
+ .triptych{max-width:calc(var(--clip-height) * 4 / 3)}
+ .ramen-pair figure:first-child{width:min(100%,calc(var(--clip-height) * 16 / 9));justify-self:center}
 }

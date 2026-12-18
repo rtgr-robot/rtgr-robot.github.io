@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="./bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261217-2">
+  <link rel="stylesheet" href="./style.css?v=20261218-2">
 </head>
 <body>
 <main>
@@ -97,9 +97,10 @@
     </nav>
     <p id="play-warning" role="status" hidden>Press play in the video to start this chapter.</p>
   </section>
+  <div class="demos">
   <section class="part" id="rollouts">
     <h2 class="title is-3">Real-Robot Rollouts</h2>
-    <p class="intro">Each row shows a skill after teaching, in a later trial, and on a different object. Fixed and wrist camera views are sped up, with pauses shortened.</p>
+    <p class="intro">The robot tests each skill after teaching, reuses it in a later trial, and applies it to a new object. Fixed and wrist camera views are sped up, with pauses shortened.</p>
     <button id="motion" type="button">Pause clips</button>
     <section class="task" aria-labelledby="t0">
       <h3 id="t0">Opening the upper drawer</h3>
@@ -166,7 +167,21 @@
       </figure>
     </div>
   </section>
+  <div class="clip-dock"></div>
+  </div>
 </main>
-<script src="./player.js?v=20261218-1"></script>
+<template id="clip-toolbar">
+  <div class="clip-controls" role="group">
+    <button type="button" class="clip-play" aria-label="Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+    </button>
+    <input type="range" aria-label="Seek" step="0.05" min="0" value="0" disabled>
+    <span aria-hidden="true">0:00</span>
+    <button type="button" class="clip-expand" aria-label="Full screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zM2 14h3v5h5v3H2zm17 0h3v8h-8v-3h5z"/></svg>
+    </button>
+  </div>
+</template>
+<script src="./player.js?v=20261218-2"></script>
 </body>
 </html>
